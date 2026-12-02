@@ -15,6 +15,14 @@ Tableau de supervision d'un robot simulé.
 Les dépendances (Catch2…) sont déclarées dans [vcpkg.json](vcpkg.json) et installées
 automatiquement au premier configure.
 
+## Architecture et Stratégie
+
+Le modèle sera basé sur l'architecture MVC, pour le versionning nous irons sur la stratégie GitFlow afin de respecter l'environnement de travail.
+
+Pour la logique de Coding nous utiliserons le SOLID.
+
+Les tests unitaire et d'integration seront executé en TDD.
+
 ## Build et tests
 
 Depuis la racine du dépôt :
@@ -28,4 +36,4 @@ ctest --preset debug           # lance les tests
 ## Documentation
 
 - [Plan de route](docs/PLAN.md) · [Historique des avancées](docs/HISTORIQUE.md)
-- [Décisions d'architecture (ADR)](docs/architecture/architecture-decisions.md)
+- [Décisions d&#39;architecture (ADR)](docs/architecture/architecture-decisions.md)
