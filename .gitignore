@@ -1,8 +1,14 @@
+# Sorties de build CMake
 build/
 out/
 
+# Fichiers locaux des IDE
+.vs/
 .vscode/
 .idea/
+
+# Presets CMake personnels (chemins propres à chaque machine)
+CMakeUserPresets.json
 
 node_modules/
 
@@ -11,4 +17,3 @@ dist/
 *.db
 
 *.log
-.vs/

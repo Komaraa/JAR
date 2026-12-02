@@ -1,50 +1,45 @@
-# ADR-001 - Gestion des dépendances
+# ADR-001 — Gestion des dépendances
 
-Date : 2026-11-25
+- **Date :** 2026-11-25 (révisée le 2026-12-02)
+- **Statut :** Acceptée
 
 ## Contexte
 
-Le projet Robot Supervisor utilise plusieurs
-bibliothèques externes :
+Le projet Robot Supervisor utilise, ou utilisera, plusieurs bibliothèques externes :
 
-- Catch2
-- Drogon
-- SQLite
+- Catch2 (tests)
+- un framework web (voir ADR-003)
+- SQLite (persistance)
 
-Nous souhaitons éviter la gestion manuelle
-des dépendances.
+Nous souhaitons éviter de gérer les dépendances à la main et obtenir des builds
+reproductibles, sur le poste du développeur comme en CI.
 
 ## Décision
 
-Utiliser vcpkg comme gestionnaire de paquets.
+Utiliser **vcpkg en mode manifeste** :
+
+- les dépendances sont déclarées dans `vcpkg.json` à la racine du dépôt ;
+- vcpkg est localisé via la variable d'environnement `VCPKG_ROOT` (aucun chemin
+  écrit en dur dans `CMakePresets.json`) ;
+- les paquets sont installés automatiquement au configure CMake, dans
+  `build/<preset>/vcpkg_installed`.
 
 ## Conséquences
 
 Positives :
 
-- intégration simple avec CMake
-- installation reproductible
-- compatible GitHub Actions
+- intégration simple avec CMake (`toolchainFile` dans le preset) ;
+- liste des dépendances versionnée avec le code ;
+- compatible GitHub Actions.
 
 Négatives :
 
-- dépendance supplémentaire dans
-  l'environnement développeur
+- chaque développeur doit installer vcpkg et définir `VCPKG_ROOT` ;
+- premier configure plus long (compilation des dépendances).
 
-# ADR-001 - Environnement de compilation
+## Dette technique connue
 
-## Décision
-
-Le projet est compilé en x64 avec MSVC 2022.
-
-## Justification
-
-- Compatibilité avec vcpkg
-- Compatibilité avec Drogon
-- Alignement avec les environnements modernes Windows
-- Réduction des problèmes de dépendances
-
-## Conséquence
-
-Les commandes CMake doivent être exécutées
-dans un environnement Visual Studio x64.
+Le `builtin-baseline`, qui fige les versions des dépendances, est **retiré pour
+l'instant** : sur le poste de développement, vcpkg échoue à extraire l'historique
+des versions (`rename_or_delete … being used by another process`, probablement
+l'antivirus). À réintroduire en Phase 3 (CI).
