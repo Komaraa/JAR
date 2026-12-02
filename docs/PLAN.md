@@ -39,7 +39,7 @@ Suivi des avancées : voir [HISTORIQUE.md](HISTORIQUE.md).
 1. **Une branche par sujet** : `feat/robot-battery-drain`, `chore/fix-cmake-presets`, `docs/adr-002`…
 2. **Petits commits** au format [Conventional Commits](https://www.conventionalcommits.org/) : `feat:`, `fix:`, `test:`, `refactor:`, `docs:`, `build:`, `ci:`.
 3. **TDD** : Red (test qui échoue), puis Green (code minimal), puis Refactor. Jamais de code de prod sans test qui le justifie.
-4. **Pull Request vers `master`**, même seul : relire son diff, laisser la CI valider, puis merger.
+4. **Git Flow** (choisi le 2026-12-02) : chaque branche de travail passe par une **Pull Request vers `dev`** (relire son diff, laisser la CI valider, puis merger) ; `dev` est fusionnée dans `master` uniquement lors d'une release taguée (`v0.1.0`…).
 5. **ADR** pour toute décision structurante (une décision par fichier, numérotée, avec un statut).
 6. **Definition of Done** d'une tâche : tests verts, build sans warning, code formaté, doc à jour, entrée dans `HISTORIQUE.md`.
 
