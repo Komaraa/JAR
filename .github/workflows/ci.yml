@@ -1,0 +1,30 @@
+name : CI
+
+on:
+  push:
+      branches: [dev, master]
+  pull_request:
+      branches: [dev,master]
+
+  
+jobs:
+  tests:
+    runs-on: windows-2025-vs2026
+
+    steps:
+      - name: Recuperer le code source
+        uses: actions/checkout@v4
+
+      - name: Indiquer à CMake ou est vcpkg
+        shell: pwsh
+        run: echo "VCPKG_ROOT=$env:VCPKG_INSTALLATION_ROOT" >> $env:GITHUB_ENV
+
+      - name: Configuration CMake
+        run: cmake --preset msvc
+
+      
+      - name: Compilation
+        run: cmake --build --preset debug
+
+      - name: Lancer les tests
+        run: ctest --preset debug 

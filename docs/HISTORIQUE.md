@@ -38,7 +38,14 @@ Format d'une entrée :
   - Décision (toi) : passage à **MSVC 2026**, voir ADR-004.
   - Décision (toi) : `builtin-baseline` retiré temporairement (vcpkg bloqué par un verrou de fichier, probablement l'antivirus). Dette notée pour la Phase 3.
   - Le dossier `build/` contient encore l'ancien build à sa racine : sans danger (ignoré par git), supprimable à la main.
-- Prochaine étape : définir `VCPKG_ROOT`, commit, puis PR. Ensuite, Phase 1 (bibliothèque `robot_core` et warnings stricts).
+- Suite (fait par toi) : `VCPKG_ROOT` défini avec `setx` ; cycle configure, build et test validé ; commit `build: …` ; **PR `chore/fix-build-setup` → `dev` mergée**.
+- Appris (Git et GitHub) :
+  - Chemin absolu propre à la machine : variable d'environnement (`setx`) ou fichier ignoré. Chemin dans le dépôt : relatif (`${sourceDir}`, `${CMAKE_CURRENT_SOURCE_DIR}`).
+  - `git push <remote> <branche>` : le premier argument est le dépôt distant (`origin`), pas la branche cible. `push` copie, il ne fusionne jamais : la fusion passe par une PR.
+  - `git config user.email` (identité dans les commits) ≠ compte GitHub connecté.
+  - « must be a collaborator » : un reviewer ou assignee sans droits sur le dépôt.
+- Décision (toi) : **Git Flow** (PR vers `dev`, puis `dev` → `master` aux releases) ; MVC et SOLID annoncés dans le README (ADR à rédiger).
+- Prochaine étape : CI minimale (GitHub Actions), avancée avant la Phase 1.
 
 ## 2026-12-02 — Audit du projet et plan de route
 
