@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.22)
+
+project(RobotSupervisor
+    VERSION 0.1.0
+    DESCRIPTION "Tableau de supervision d'un robot simulé"
+    LANGUAGES CXX
+)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+enable_testing()
+
+add_subdirectory(backend)
